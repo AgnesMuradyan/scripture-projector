@@ -20,5 +20,6 @@ export class DisplayManager {
   if(!unchanged){await this.fullscreen(w,false);if(w.isDestroyed())return this.status();const display=screen.getAllDisplays().find(d=>d.id===id);if(id!==null&&display){w.setBounds(display.bounds);w.showInactive();this.opened=true;await this.fullscreen(w,true);}else{this.target=null;const a=screen.getPrimaryDisplay().workArea;w.setBounds({x:a.x+40,y:a.y+40,width:Math.min(1000,a.width-80),height:Math.min(650,a.height-80)});w.showInactive();this.opened=true;}}
   this.notify();return this.status();
  });}
+ close(){return this.enqueue(async()=>{const w=this.output;if(w&&!w.isDestroyed()){this.opened=false;await new Promise<void>(resolve=>{if(w.isDestroyed()){resolve();return;}w.once('closed',()=>resolve());w.close();});}this.opened=false;this.notify();return this.status();});}
  escape(){return this.enqueue(async()=>{if(this.output)await this.fullscreen(this.output,false);this.notify();});}
 }
