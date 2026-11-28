@@ -40,3 +40,4 @@
 .library .scripture-search-row .search-label,.scripture-search-row .search-scope{min-width:0;margin-bottom:0}
 .scripture-search-row input,.scripture-search-row select{height:36px}
 .scripture-search-row select{text-overflow:ellipsis}
+.present-button{background:#f7f0e4;border-color:#bda780;color:#665033;padding:12px 18px;font-weight:600}.present-button:hover:not(:disabled){background:#eee1cd}.go-live[aria-pressed=true]{background:#8d5b4a;border-color:#7b4c3e}.go-live[aria-pressed=true]:hover:not(:disabled){background:#754638}
