@@ -19,5 +19,5 @@ export class Storage {
   }
   return this.state;
  }
- save(){const json=JSON.stringify(this.state);this.pending=this.pending.catch(()=>{}).then(async()=>{const dest=path.join(this.directory,'library.json');await fs.writeFile(dest+'.tmp',json,'utf8');await fs.rename(dest+'.tmp',dest);});return this.pending;}
+ save(){const persisted=this.bundled?{...this.state,books:[],backgrounds:this.state.backgrounds.filter(bg=>!bg.id.startsWith('bundled-photo:'))}:this.state;const json=JSON.stringify(persisted);this.pending=this.pending.catch(()=>{}).then(async()=>{const dest=path.join(this.directory,'library.json');await fs.writeFile(dest+'.tmp',json,'utf8');await fs.rename(dest+'.tmp',dest);});return this.pending;}
 }
