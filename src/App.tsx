@@ -26,7 +26,7 @@ export default function App(){
  const run=async<T,>(fn:()=>Promise<T>)=>{try{setError('');return await fn();}catch(e:any){setError(e.message??String(e));return undefined;}};
  useEffect(()=>{if(!api){setError('This application must be opened in Electron. Run npm run dev.');return;}let active=true;
  const off=[api.onAppearance(setA),api.onHistory(setHistory),api.onLive(setLive),api.onDisplays(ds=>{setDisplays(ds);setTarget(t=>ds.some(d=>d.id===t)?t:null);}),api.onStatus(s=>{setStatus(s);if(s.notice)setError(s.notice);}),api.onBackgrounds(setBackgrounds)];
- void run(async()=>{const data=await api.load();await document.fonts.ready;if(!active)return;setBooks(data.library.books);setBackgrounds(data.library.backgrounds);setA(data.library.appearance);setQueue(data.library.queue);setHistory(data.library.history);setSourceNotes(data.version.issues);setDisplays(data.displays);setLive(data.live);setStatus(data.status);setTarget(data.displays.find(d=>!d.primary)?.id??null);setBookId(data.library.books[0]?.id??'');setChapterNo(data.library.books[0]?.chapters[0]?.number??1);setReady(true);});return()=>{active=false;off.forEach(f=>f());};},[]);
+ void run(async()=>{const data=isOutput?await api.loadOutput():await api.load();if(!isOutput)await document.fonts.ready;if(!active)return;setBooks(data.library.books);setBackgrounds(data.library.backgrounds);setA(data.library.appearance);setQueue(data.library.queue);setHistory(data.library.history);setSourceNotes(data.version.issues);setDisplays(data.displays);setLive(data.live);setStatus(data.status);setTarget(data.displays.find(d=>!d.primary)?.id??null);setBookId(data.library.books[0]?.id??'');setChapterNo(data.library.books[0]?.chapters[0]?.number??1);setReady(true);});return()=>{active=false;off.forEach(f=>f());};},[]);
  useEffect(()=>{if(!ready||isOutput)return;const id=setTimeout(()=>void run(()=>api.savePreferences(a)),300);return()=>clearTimeout(id);},[a,ready]);
  useEffect(()=>{if(ready&&!isOutput)void run(()=>api.saveQueue(queue));},[queue,ready]);
  const book=books.find(b=>b.id===bookId),chapter=book?.chapters.find(c=>c.number===chapterNo);
@@ -36,7 +36,7 @@ export default function App(){
  const results=useMemo(()=>searchScripture(books,search,searchBookId),[books,search,searchBookId]);
  const chooseBook=(b:Book)=>{setSearch('');setBookId(b.id);setChapterNo(b.chapters[0]?.number??1);setSelected([]);};
  const loadPassage=(p:Passage)=>{if(!books.some(b=>b.id===p.bookId)){setError('This saved passage belongs to a previous library. Its original data is preserved in library-before-bundled.json.');return;}setSearch('');setBookId(p.bookId);setChapterNo(p.chapter);setSelected(p.verses.map(v=>v.number));};
- const present=()=>run(async()=>{if(!prepared||!slides.length||layoutError)return;await api.savePreferences(a);await api.openOutput(target);await api.present({slides,index:preparedIndex,appearance:{...a},ratio,mode:'normal',passageTitle:passageTitle(prepared)},prepared);});
+ const present=()=>run(async()=>{if(!prepared||!slides.length||layoutError)return;await api.savePreferences(a);await api.present({slides,index:preparedIndex,appearance:{...a},ratio,mode:'normal',passageTitle:passageTitle(prepared)},prepared);await api.openOutput(target);});
  useEffect(()=>{if(!isOutput)return api.onPresentRequested(()=>{void present();});});
  const command=(c:string)=>void run(()=>api.command(c));
  const addToQueue=()=>{if(prepared){setQueue(q=>[...q,{...prepared,id:crypto.randomUUID()}]);setFooterTab('queue');}};

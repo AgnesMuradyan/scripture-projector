@@ -57,7 +57,7 @@ Shortcuts pause in inputs, selects, textareas and editable content, except Escap
 
 ## Bundled Bible and source notes
 
-The exact supplied files are retained in `resources/source/miabanutyun/`. `npm run build:bible` parses them as inert data into `resources/bibles/miabanutyun.json`. Builds run this step automatically. The parser reads `<h1>` book headings, `<strong>` chapter numbers and `<sup>` verse numbers. Source formatting whitespace becomes readable spaces; wording, punctuation and Unicode remain intact. No scripts execute and no HTML resources are fetched. The application only reads the generated JSON.
+The Miabanutyun HTML source files are in `resources/source/miabanutyun/`. See the [proofreading report](MIABANUTYUN-PROOFREADING.md) for verse-level corrections. `npm run build:bible` parses them as inert data into `resources/bibles/miabanutyun.json`. Builds run this step automatically. The parser reads `<h1>` book headings, `<strong>` chapter numbers and `<sup>` verse numbers. Source formatting whitespace becomes readable spaces; wording, punctuation and Unicode remain intact. No scripts execute and no HTML resources are fetched. The application only reads the generated JSON.
 
 The archive contains nine internal verse-number gaps. These remain unchanged and are listed in the app's **Source notes** and `resources/bibles/validation.json`. No absent verse is fabricated. Trailing omissions cannot be inferred from the supplied numbering alone.
 
