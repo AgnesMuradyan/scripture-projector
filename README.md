@@ -172,3 +172,11 @@ Download and extract the artifact archive to get the installers. Artifacts are
 retained for 30 days. These builds are unsigned and not notarized, so macOS and
 Windows may show security prompts. The workflow does not require signing secrets
 and does not create a public GitHub Release.
+
+## vMix Local Desktop Capture
+
+Run Scripture Projector on the same Windows PC as vMix. Open Settings and choose **vMix capture · 16:9** under **Presentation screen**. Click **Show default photo** or present a passage to open the borderless output.
+
+In vMix, choose **Add Input → NDI / Desktop Capture → Local Desktop Capture**. Select **WindowsGraphicsCapture** and the **Scripture Projector - vMix** window. Keep it open and unminimized. It can sit behind the controls. Check the verse in Preview before going live.
+
+The window uses 1280 × 720 logical pixels. Windows display scaling can change the captured pixel count. Use Blackout or Escape between passages to keep the same window connected. Closing the output or switching presentation screens may require selecting the window again in vMix.
